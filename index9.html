@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>الفوائد البيئية والمجتمعية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: pan-x pan-y;
+            opacity: 0;
+            animation: fadeInBody 1s ease forwards;
+        }
+        
+        @keyframes fadeInBody {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            background-color: #0f172a;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: clamp(20px, 4vmin, 40px);
+            z-index: 1;
+        }
+        /* Quick Entrance Animation */
+        
+        .quick-entrance {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #065f46 0%, #1e3a8a 100%);
+            z-index: 10000;
+            opacity: 1;
+            animation: entranceFlash 1.2s ease forwards;
+        }
+        
+        @keyframes entranceFlash {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            70% {
+                opacity: 0.4;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.2);
+                visibility: hidden;
+            }
+        }
+        /* Ambient Background Blobs */
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0;
+            z-index: 0;
+            animation: fadeInBlob 1.5s 0.8s ease forwards;
+        }
+        
+        .blob-green {
+            width: 40vmax;
+            height: 40vmax;
+            background-color: #065f46;
+            top: -15vmin;
+            right: 10%;
+            animation: pulse-green 10s infinite alternate, fadeInBlob 1.5s 0.8s ease forwards;
+        }
+        
+        .blob-blue {
+            width: 35vmax;
+            height: 35vmax;
+            background-color: #1e3a8a;
+            bottom: -12vmin;
+            left: 5%;
+            animation: pulse-blue 10s infinite alternate-reverse, fadeInBlob 1.5s 1s ease forwards;
+        }
+        
+        @keyframes fadeInBlob {
+            to {
+                opacity: 0.4;
+            }
+        }
+        
+        @keyframes pulse-green {
+            0% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(1.1);
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes pulse-blue {
+            0% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(1.1);
+                opacity: 0.5;
+            }
+        }
+        /* Header */
+        
+        .header-section {
+            z-index: 10;
+            text-align: center;
+            margin-bottom: clamp(10px, 2vmin, 30px);
+            margin-bottom: 50px;
+            position: relative;
+            width: 100%;
+            padding: 0 clamp(15px, 3vmin, 30px);
+            opacity: 0;
+            transform: translateY(-30px);
+            animation: slideDownHeader 1s 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        @keyframes slideDownHeader {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .main-title {
+            font-size: clamp(2rem, 4vmin, 3rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0 0 clamp(5px, 1vmin, 10px) 0;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: clamp(0.9rem, 1.5vmin, 1.1rem);
+            color: #cbd5e1;
+            margin-top: 0;
+            font-weight: 400;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: clamp(4px, 0.8vmin, 5px) clamp(12px, 2vmin, 20px);
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            animation: fadeIn 0.6s 1.5s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        /* Split Cards Container */
+        
+        .split-container {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            height: clamp(400px, 60vmin, 500px);
+            gap: clamp(20px, 4vmin, 40px);
+            z-index: 10;
+            perspective: 1200px;
+            padding: 0 clamp(15px, 2vmin, 20px);
+        }
+        /* Common Card Styles */
+        
+        .benefit-card {
+            flex: 1;
+            position: relative;
+            border-radius: clamp(16px, 3vmin, 24px);
+            padding: clamp(20px, 3vmin, 30px);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+            backdrop-filter: blur(15px);
+            overflow: hidden;
+            opacity: 0;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px) translateZ(20px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        /* Green Card (Environmental) */
+        
+        .card-green {
+            background-color: rgba(6, 78, 59, 0.4);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            box-shadow: 0 10px 30px rgba(6, 78, 59, 0.3);
+            animation: slide-in-right 0.8s 1.4s ease-out forwards;
+        }
+        
+        .card-green:hover {
+            border-color: rgba(52, 211, 153, 0.6);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+        }
+        /* Blue Card (Social) */
+        
+        .card-blue {
+            background-color: rgba(30, 58, 138, 0.4);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+            animation: slide-in-left 0.8s 1.6s ease-out forwards;
+        }
+        
+        .card-blue:hover {
+            border-color: rgba(96, 165, 250, 0.6);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+        /* Card Animations */
+        
+        @keyframes slide-in-right {
+            from {
+                opacity: 0;
+                transform: translateX(50px) rotateY(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateY(0);
+            }
+        }
+        
+        @keyframes slide-in-left {
+            from {
+                opacity: 0;
+                transform: translateX(-50px) rotateY(10deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateY(0);
+            }
+        }
+        /* Card Header */
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: clamp(15px, 2.5vmin, 30px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: clamp(12px, 2vmin, 20px);
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        
+        .card-green .card-header {
+            animation: fadeSlideDown 0.6s 1.7s ease forwards;
+        }
+        
+        .card-blue .card-header {
+            animation: fadeSlideDown 0.6s 1.8s ease forwards;
+        }
+        
+        @keyframes fadeSlideDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-icon-box {
+            width: clamp(50px, 5vmin, 60px);
+            height: clamp(50px, 5vmin, 60px);
+            border-radius: clamp(12px, 2vmin, 16px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.4rem, 2vmin, 1.8rem);
+            margin-left: clamp(12px, 2vmin, 20px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: scale(0);
+            animation: iconPop 0.5s 2s ease forwards;
+        }
+        
+        @keyframes iconPop {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-180deg);
+            }
+            70% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+        
+        .green-icon-box {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        
+        .blue-icon-box {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+        
+        .card-title {
+            margin: 0;
+            font-size: clamp(1.4rem, 2.2vmin, 1.8rem);
+            font-weight: 800;
+            color: white;
+        }
+        
+        .card-subtitle {
+            font-size: clamp(0.8rem, 1.2vmin, 0.9rem);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+        /* List Items */
+        
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(15px, 2vmin, 25px);
+            flex: 1;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            padding: clamp(12px, 1.5vmin, 15px);
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: clamp(10px, 1.5vmin, 12px);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            cursor: default;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        /* Stagger animation for items */
+        
+        .card-green .benefit-item:nth-child(1) {
+            animation: itemSlideUp 0.5s 2.2s ease forwards;
+        }
+        
+        .card-green .benefit-item:nth-child(2) {
+            animation: itemSlideUp 0.5s 2.3s ease forwards;
+        }
+        
+        .card-green .benefit-item:nth-child(3) {
+            animation: itemSlideUp 0.5s 2.4s ease forwards;
+        }
+        
+        .card-blue .benefit-item:nth-child(1) {
+            animation: itemSlideUp 0.5s 2.3s ease forwards;
+        }
+        
+        .card-blue .benefit-item:nth-child(2) {
+            animation: itemSlideUp 0.5s 2.4s ease forwards;
+        }
+        
+        .card-blue .benefit-item:nth-child(3) {
+            animation: itemSlideUp 0.5s 2.5s ease forwards;
+        }
+        
+        @keyframes itemSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .benefit-item:hover {
+            transform: translateX(-5px);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .item-icon {
+            width: clamp(35px, 4vmin, 40px);
+            height: clamp(35px, 4vmin, 40px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-left: clamp(10px, 1.5vmin, 15px);
+            flex-shrink: 0;
+            font-size: clamp(0.9rem, 1.2vmin, 1rem);
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-item:hover .item-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .green-item-icon {
+            background-color: rgba(6, 95, 70, 0.5);
+            color: #34d399;
+        }
+        
+        .blue-item-icon {
+            background-color: rgba(30, 58, 138, 0.5);
+            color: #60a5fa;
+        }
+        
+        .item-text {
+            flex: 1;
+        }
+        
+        .item-title {
+            color: #f1f5f9;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 1.3vmin, 1.1rem);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        
+        .item-desc {
+            color: #94a3b8;
+            font-size: clamp(0.8rem, 1vmin, 0.9rem);
+            line-height: 1.4;
+        }
+        /* Grid Overlay */
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeInGrid 1s 1s ease forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes fadeInGrid {
+            to {
+                opacity: 0.2;
+            }
+        }
+        /* Floating Particles */
+        
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        .green-particle {
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.3) 0%, transparent 70%);
+            animation: floatParticle 8s infinite linear;
+        }
+        
+        .blue-particle {
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.3) 0%, transparent 70%);
+            animation: floatParticle 10s infinite linear reverse;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Progress Indicator */
+        
+        .progress-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+            opacity: 0;
+            animation: fadeIn 0.6s 2s ease forwards;
+        }
+        
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-dot.active {
+            background-color: #34d399;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+        }
+        
+        .progress-dot:hover {
+            background-color: rgba(52, 211, 153, 0.8);
+            transform: scale(1.1);
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 1024px) {
+            .split-container {
+                flex-direction: column;
+                height: auto;
+                gap: 30px;
+                max-width: 800px;
+            }
+            .benefit-card {
+                min-height: 300px;
+            }
+            .header-section {
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .split-container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            .header-section {
+                margin-bottom: 20px;
+            }
+            .main-title {
+                font-size: 2rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+                padding: 3px 15px;
+            }
+            .card-header {
+                margin-bottom: 20px;
+            }
+            .card-title {
+                font-size: 1.5rem;
+            }
+            .progress-indicator {
+                bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slide-container {
+                padding-top: 15px;
+            }
+            .header-section {
+                margin-bottom: 15px;
+            }
+            .main-title {
+                font-size: 1.6rem;
+            }
+            .subtitle {
+                font-size: 0.8rem;
+                padding: 2px 12px;
+            }
+            .split-container {
+                gap: 20px;
+            }
+            .benefit-card {
+                padding: 15px;
+            }
+            .card-header {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            .header-icon-box {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+                margin-left: 10px;
+            }
+            .card-title {
+                font-size: 1.3rem;
+            }
+            .item-title {
+                font-size: 0.9rem;
+            }
+            .item-desc {
+                font-size: 0.75rem;
+            }
+            .progress-dot {
+                width: 10px;
+                height: 10px;
+            }
+        }
+        
+        @media (orientation: landscape) and (max-height: 600px) {
+            .slide-container {
+                padding-top: 10px;
+            }
+            .header-section {
+                margin-bottom: 10px;
+            }
+            .main-title {
+                font-size: 1.8rem;
+                margin-bottom: 2px;
+            }
+            .subtitle {
+                font-size: 0.8rem;
+                padding: 2px 10px;
+            }
+            .split-container {
+                height: 70vh;
+                gap: 20px;
+            }
+            .card-header {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            .benefits-list {
+                gap: 10px;
+            }
+            .benefit-item {
+                padding: 8px;
+            }
+            .item-title {
+                font-size: 0.9rem;
+            }
+            .item-desc {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Quick Entrance Animation -->
+    <div class="quick-entrance"></div>
+
+    <!-- Floating Particles -->
+    <div class="floating-particles" id="particles"></div>
+
+    <div class="slide-container">
+        <!-- Grid Overlay -->
+        <div class="grid-overlay"></div>
+
+        <!-- Ambient Background -->
+        <div class="blob blob-green"></div>
+        <div class="blob blob-blue"></div>
+
+        <!-- Header -->
+        <div class="header-section">
+            <h1 class="main-title">الأثر الإيجابي الشامل</h1>
+            <div class="subtitle">
+                <i class="fas fa-balance-scale"></i>
+                <span>توازن مثالي بين الحفاظ على البيئة وتنمية المجتمع</span>
+            </div>
+        </div>
+
+        <!-- Split Cards Area -->
+        <div class="split-container">
+            <!-- Left Card: Environmental Benefits (Green) -->
+            <div class="benefit-card card-green">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="header-icon-box green-icon-box">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">فوائد بيئية</h2>
+                        <div class="card-subtitle text-emerald-300 opacity-80">استدامة وحماية للكوكب</div>
+                    </div>
+                </div>
+
+                <!-- List -->
+                <div class="benefits-list">
+                    <!-- Item 1 -->
+                    <div class="benefit-item">
+                        <div class="item-icon green-item-icon">
+                            <i class="fas fa-cloud-arrow-down"></i>
+                        </div>
+                        <div class="item-text">
+                            <p class="item-title">تقليل الانبعاثات الكربونية</p>
+                            <p class="item-desc">خفض معدلات التلوث بشكل ملحوظ من خلال استبدال الوقود الأحفوري.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="benefit-item">
+                        <div class="item-icon green-item-icon">
+                            <i class="fas fa-solar-panel"></i>
+                        </div>
+                        <div class="item-text">
+                            <p class="item-title">طاقة نظيفة ومتجددة</p>
+                            <p class="item-desc">الاعتماد على مصادر لا تنضب مثل الشمس والرياح لتأمين احتياجات الطاقة.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="benefit-item">
+                        <div class="item-icon green-item-icon">
+                            <i class="fas fa-hand-holding-seedling"></i>
+                        </div>
+                        <div class="item-text">
+                            <p class="item-title">حماية للأجيال القادمة</p>
+                            <p class="item-desc">الحفاظ على الموارد الطبيعية والتنوع البيولوجي لمستقبل أكثر أماناً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Card: Social Benefits (Blue) -->
+            <div class="benefit-card card-blue">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="header-icon-box blue-icon-box">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">فوائد مجتمعية</h2>
+                        <div class="card-subtitle text-blue-300 opacity-80">تنمية ووعي للإنسان</div>
+                    </div>
+                </div>
+
+                <!-- List -->
+                <div class="benefits-list">
+                    <!-- Item 1 -->
+                    <div class="benefit-item">
+                        <div class="item-icon blue-item-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="item-text">
+                            <p class="item-title">توعية الشباب</p>
+                            <p class="item-desc">بناء جيل واعٍ بقضايا المناخ وقادر على المشاركة في صنع القرار.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="benefit-item">
+                        <div class="item-icon blue-item-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="item-text">
+                            <p class="item-title">خلق فرص عمل خضراء</p>
+                            <p class="item-desc">فتح آفاق وظيفية جديدة في مجالات الطاقة المستدامة والتقنية البيئية.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="benefit-item">
+                        <div class="item-icon blue-item-icon">
+                            <i class="fas fa-globe-africa"></i>
+                        </div>
+                        <div class="item-text">
+                            <p class="item-title">أهداف التنمية المستدامة</p>
+                            <p class="item-desc">المساهمة المباشرة في تحقيق رؤية مصر 2030 وأهداف الأمم المتحدة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <div class="progress-dot active" data-section="environmental"></div>
+            <div class="progress-dot" data-section="social"></div>
+        </div>
+    </div>
+
+    <script>
+        // إنشاء جسيمات عائمة
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                // خصائص عشوائية
+                const size = Math.random() * 100 + 50;
+                const isGreen = Math.random() > 0.5;
+                const duration = Math.random() * 15 + 10;
+                const delay = Math.random() * 5;
+                const startX = Math.random() * 100;
+                const startY = Math.random() * 100;
+                const tx = (Math.random() - 0.5) * 200;
+                const ty = (Math.random() - 0.5) * 200;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${startX}%`;
+                particle.style.top = `${startY}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+
+                if (isGreen) {
+                    particle.classList.add('green-particle');
+                } else {
+                    particle.classList.add('blue-particle');
+                }
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // تهيئة الجسيمات
+        createParticles();
+
+        // إزالة التكبير باللمس المتعدد
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) e.preventDefault();
+        }, {
+            passive: false
+        });
+
+        // تفعيل hover على العناصر
+        document.querySelectorAll('.benefit-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(-5px)';
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Progress Indicator functionality
+        document.querySelectorAll('.progress-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                const section = this.getAttribute('data-section');
+
+                // Remove active class from all dots
+                document.querySelectorAll('.progress-dot').forEach(d => {
+                    d.classList.remove('active');
+                });
+
+                // Add active class to clicked dot
+                this.classList.add('active');
+
+                // Highlight corresponding card
+                const cards = document.querySelectorAll('.benefit-card');
+                cards.forEach(card => {
+                    card.style.transform = 'translateY(0)';
+                    card.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+                });
+
+                if (section === 'environmental') {
+                    const greenCard = document.querySelector('.card-green');
+                    greenCard.style.transform = 'translateY(-15px)';
+                    greenCard.style.boxShadow = '0 20px 40px rgba(16, 185, 129, 0.3)';
+                } else {
+                    const blueCard = document.querySelector('.card-blue');
+                    blueCard.style.transform = 'translateY(-15px)';
+                    blueCard.style.boxShadow = '0 20px 40px rgba(59, 130, 246, 0.3)';
+                }
+            });
+        });
+
+        // Auto rotate cards on hover
+        const cards = document.querySelectorAll('.benefit-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) translateZ(20px) rotateY(-2deg)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) translateZ(0) rotateY(0)';
+            });
+        });
+
+        // Add click effect to cards
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Add parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+
+            cards.forEach((card, index) => {
+                const factor = index === 0 ? 0.02 : -0.02;
+                card.style.transform = `translateY(-5px) rotateY(${x * 5}deg) rotateX(${y * -2}deg)`;
+            });
+        });
+
+        // Add ripple effect when clicking anywhere
+        document.addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'radial-gradient(circle, rgba(52, 211, 153, 0.3) 0%, transparent 70%)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.zIndex = '9999';
+            ripple.style.animation = 'rippleExpand 1s ease-out forwards';
+            ripple.style.pointerEvents = 'none';
+
+            document.body.appendChild(ripple);
+
+            const rippleStyle = document.createElement('style');
+            rippleStyle.textContent = `
+                @keyframes rippleExpand {
+                    0% {
+                        width: 0;
+                        height: 0;
+                        opacity: 1;
+                    }
+                    100% {
+                        width: 300px;
+                        height: 300px;
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(rippleStyle);
+
+            setTimeout(() => {
+                ripple.remove();
+                rippleStyle.remove();
+            }, 1000);
+        });
+
+        // Fullscreen functionality
+        document.addEventListener('click', function(e) {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable full-screen mode: ${err.message}`);
+                });
+            }
+        });
+
+        // Handle escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+        });
+
+        // تأثير عند تحميل الصفحة
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

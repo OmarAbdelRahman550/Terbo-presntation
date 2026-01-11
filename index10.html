@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>خاتمة - معاً نحو مستقبل أخضر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: pan-x pan-y;
+            opacity: 0;
+            animation: fadeInBody 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInBody {
+            to {
+                opacity: 1;
+            }
+        }
+        /* Quick Flash Animation */
+        
+        .quick-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #064e3b 0%, #1e3a8a 100%);
+            z-index: 10000;
+            opacity: 1;
+            animation: flashDisappear 0.8s ease forwards;
+        }
+        
+        @keyframes flashDisappear {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            70% {
+                opacity: 0.3;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.1);
+                visibility: hidden;
+            }
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            background-color: #0f172a;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            z-index: 1;
+            padding-top: 130px;
+        }
+        /* Ambient Background Glow */
+        
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .glow-center {
+            width: 40vmax;
+            height: 40vmax;
+            background-color: #059669;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: fadeInBlob 1.5s 0.5s ease forwards, pulse-center 6s 1.5s infinite alternate;
+        }
+        
+        .glow-top-right {
+            width: 25vmax;
+            height: 25vmax;
+            background-color: #1d4ed8;
+            top: -10vmin;
+            right: -10vmin;
+            opacity: 0;
+            animation: fadeInBlob 1.5s 0.7s ease forwards;
+        }
+        
+        .glow-bottom-left {
+            width: 30vmax;
+            height: 30vmax;
+            background-color: #047857;
+            bottom: -12vmin;
+            left: -15vmin;
+            opacity: 0;
+            animation: fadeInBlob 1.5s 0.9s ease forwards;
+        }
+        
+        @keyframes fadeInBlob {
+            to {
+                opacity: 0.3;
+            }
+        }
+        
+        @keyframes pulse-center {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.15;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.25;
+            }
+        }
+        /* Star Field / Particles */
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) ease-in-out infinite, fadeIn 1s 1.2s ease forwards;
+            animation-delay: var(--delay);
+        }
+        /* Animations */
+        
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes pulse-btn {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+                transform: scale(1);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(16, 185, 129, 0);
+                transform: scale(1.05);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Content Layout */
+        
+        .content-wrapper {
+            z-index: 10;
+            text-align: center;
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .main-title {
+            font-size: clamp(2.5rem, 5vmin, 4.5rem);
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: clamp(5px, 1vmin, 10px);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: slide-up 0.8s 0.8s ease-out forwards;
+        }
+        
+        .subtitle {
+            font-size: clamp(1rem, 2vmin, 1.5rem);
+            color: #cbd5e1;
+            font-weight: 400;
+            margin-bottom: clamp(30px, 5vmin, 60px);
+            opacity: 0;
+            animation: slide-up 0.8s 1s ease-out forwards;
+            padding: 0 clamp(15px, 3vmin, 30px);
+        }
+        /* Motivation Cards */
+        
+        .cards-container {
+            display: flex;
+            gap: clamp(15px, 3vmin, 30px);
+            margin-bottom: clamp(30px, 5vmin, 60px);
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .glass-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: clamp(15px, 2.5vmin, 20px);
+            padding: clamp(20px, 2.5vmin, 30px) clamp(15px, 2vmin, 20px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .glass-card:nth-child(1) {
+            animation: cardSlideIn 0.6s 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        .glass-card:nth-child(2) {
+            animation: cardSlideIn 0.6s 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        .glass-card:nth-child(3) {
+            animation: cardSlideIn 0.6s 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        @keyframes cardSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            70% {
+                transform: translateY(-10px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(52, 211, 153, 0.4);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-icon {
+            font-size: clamp(2rem, 3vmin, 2.5rem);
+            margin-bottom: clamp(10px, 1.5vmin, 15px);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+        }
+        
+        .card-title {
+            font-size: clamp(1rem, 1.5vmin, 1.25rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: clamp(5px, 0.8vmin, 8px);
+        }
+        
+        .card-text {
+            font-size: clamp(0.8rem, 1vmin, 0.9rem);
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+        /* CTA Button */
+        
+        .cta-button {
+            position: relative;
+            background-color: #10b981;
+            color: white;
+            font-size: clamp(1.2rem, 2vmin, 1.8rem);
+            font-weight: 800;
+            padding: clamp(12px, 1.8vmin, 18px) clamp(30px, 5vmin, 60px);
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slide-up 0.8s 1.8s ease-out forwards;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 1.5vmin, 15px);
+            margin-bottom: clamp(20px, 4vmin, 40px);
+        }
+        
+        .cta-button:hover {
+            background-color: #059669;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5);
+        }
+        
+        .cta-button i {
+            transition: transform 0.3s ease;
+        }
+        
+        .cta-button:hover i {
+            transform: translateX(-8px);
+        }
+        
+        .cta-button.pulse {
+            animation: slide-up 0.8s 1.8s ease-out forwards, pulse-btn 2s 2.5s infinite;
+        }
+        /* Contact Info */
+        
+        .footer-info {
+            margin-top: clamp(20px, 4vmin, 50px);
+            display: flex;
+            gap: clamp(15px, 3vmin, 40px);
+            color: #94a3b8;
+            font-size: clamp(0.8rem, 1.2vmin, 1rem);
+            opacity: 0;
+            animation: slide-up 0.8s 2s ease-out forwards;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 clamp(10px, 2vmin, 20px);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: clamp(5px, 1vmin, 10px);
+            transition: all 0.3s ease;
+            padding: clamp(5px, 1vmin, 8px) clamp(8px, 1.5vmin, 12px);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        
+        .info-item:hover {
+            color: #34d399;
+            background-color: rgba(52, 211, 153, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .info-item i {
+            font-size: clamp(0.9rem, 1.3vmin, 1.2rem);
+        }
+        /* Decorative Rings */
+        
+        .ring {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            animation: fadeInRing 1.2s 1s ease forwards;
+        }
+        
+        @keyframes fadeInRing {
+            to {
+                opacity: 1;
+            }
+        }
+        /* Grid Overlay */
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeIn 1s 0.6s ease forwards;
+            pointer-events: none;
+        }
+        /* Section Tag */
+        
+        .section-tag {
+            display: inline-block;
+            background-color: rgba(52, 211, 153, 0.1);
+            color: #34d399;
+            padding: clamp(4px, 0.8vmin, 6px) clamp(12px, 2vmin, 18px);
+            border-radius: 20px;
+            font-size: clamp(0.8rem, 1.2vmin, 0.9rem);
+            font-weight: 600;
+            margin-bottom: clamp(10px, 2vmin, 15px);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            opacity: 0;
+            animation: slide-up 0.8s 0.6s ease-out forwards;
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 1024px) {
+            .cards-container {
+                flex-wrap: wrap;
+            }
+            .glass-card {
+                min-width: 200px;
+                max-width: 300px;
+            }
+            .footer-info {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide-container {
+                padding-top: 40px;
+            }
+            .content-wrapper {
+                width: 95%;
+            }
+            .cards-container {
+                gap: 15px;
+                margin-bottom: 40px;
+            }
+            .glass-card {
+                min-width: 45%;
+                max-width: none;
+            }
+            .cta-button {
+                font-size: 1.3rem;
+                padding: 12px 40px;
+                margin-bottom: 30px;
+            }
+            .footer-info {
+                gap: 15px;
+                margin-top: 30px;
+            }
+            .info-item {
+                font-size: 0.9rem;
+                padding: 4px 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slide-container {
+                padding-top: 30px;
+            }
+            .main-title {
+                font-size: 2rem;
+                margin-bottom: 5px;
+            }
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 25px;
+                padding: 0 10px;
+            }
+            .cards-container {
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+            .glass-card {
+                width: 100%;
+                max-width: 300px;
+                padding: 15px;
+            }
+            .card-title {
+                font-size: 1.1rem;
+            }
+            .card-text {
+                font-size: 0.85rem;
+            }
+            .cta-button {
+                font-size: 1.1rem;
+                padding: 10px 30px;
+                margin-bottom: 25px;
+            }
+            .footer-info {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+                margin-top: 20px;
+            }
+            .info-item {
+                justify-content: center;
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+        
+        @media (orientation: landscape) and (max-height: 600px) {
+            .slide-container {
+                padding-top: 20px;
+            }
+            .main-title {
+                font-size: 2rem;
+                margin-bottom: 2px;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 20px;
+            }
+            .cards-container {
+                margin-bottom: 20px;
+                gap: 10px;
+            }
+            .glass-card {
+                padding: 12px 8px;
+                min-width: 180px;
+            }
+            .card-icon {
+                font-size: 1.5rem;
+            }
+            .card-title {
+                font-size: 0.9rem;
+                margin-bottom: 3px;
+            }
+            .card-text {
+                font-size: 0.7rem;
+            }
+            .cta-button {
+                font-size: 1rem;
+                padding: 8px 25px;
+                margin-bottom: 15px;
+            }
+            .footer-info {
+                margin-top: 15px;
+                gap: 10px;
+                font-size: 0.8rem;
+            }
+            .info-item {
+                padding: 3px 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Quick Flash Animation -->
+    <div class="quick-flash"></div>
+
+    <div class="slide-container">
+        <!-- Grid Overlay -->
+        <div class="grid-overlay"></div>
+
+        <!-- Background Effects -->
+        <div class="glow-blob glow-center"></div>
+        <div class="glow-blob glow-top-right"></div>
+        <div class="glow-blob glow-bottom-left"></div>
+
+        <!-- Decorative Rings -->
+        <div class="ring" style="width: 60vmin; height: 60vmin;"></div>
+        <div class="ring" style="width: 90vmin; height: 90vmin;"></div>
+        <div class="ring" style="width: 120vmin; height: 120vmin; opacity: 0.03;"></div>
+
+        <!-- Stars -->
+        <div class="star" style="top: 10%; left: 10%; width: 3px; height: 3px; --duration: 3s; --delay: 0s;"></div>
+        <div class="star" style="top: 20%; left: 80%; width: 2px; height: 2px; --duration: 4s; --delay: 1s;"></div>
+        <div class="star" style="top: 80%; left: 15%; width: 4px; height: 4px; --duration: 5s; --delay: 2s;"></div>
+        <div class="star" style="top: 70%; left: 90%; width: 2px; height: 2px; --duration: 3.5s; --delay: 0.5s;"></div>
+        <div class="star" style="top: 15%; left: 50%; width: 2px; height: 2px; --duration: 6s; --delay: 3s;"></div>
+        <div class="star" style="top: 90%; left: 50%; width: 3px; height: 3px; --duration: 4.5s; --delay: 1.5s;"></div>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Section Tag -->
+            <div class="section-tag">
+                <i class="fas fa-leaf ml-2"></i> خاتمة وإلهام للمستقبل
+            </div>
+
+            <h1 class="main-title">
+                معاً نحو مستقبل <span style="color: #34d399;">أخضر</span>
+            </h1>
+            <p class="subtitle">مبادرة وطنية لبناء غدٍ مستدام للأجيال القادمة</p>
+
+            <div class="cards-container">
+                <!-- Card 1 -->
+                <div class="glass-card">
+                    <i class="fas fa-hand-holding-seedling card-icon text-emerald-400"></i>
+                    <h3 class="card-title">كن جزءاً من التغيير</h3>
+                    <p class="card-text">ساهم في نشر الوعي البيئي في مجتمعك المحلي وكن قدوة للأخرين.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card">
+                    <i class="fas fa-solar-panel card-icon text-yellow-400"></i>
+                    <h3 class="card-title">ادعم الطاقة النظيفة</h3>
+                    <p class="card-text">تعرف على كيفية ترشيد الاستهلاك واستخدام البدائل المستدامة.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card">
+                    <i class="fas fa-users card-icon text-blue-400"></i>
+                    <h3 class="card-title">شارك وتطوع</h3>
+                    <p class="card-text">انضم لآلاف الشباب في مبادرات مؤتمر المناخ COP27 وما بعده.</p>
+                </div>
+            </div>
+
+            <button class="cta-button pulse">
+                <span>انضم إلى الحركة الخضراء</span>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+
+            <div class="footer-info">
+                <div class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <p>www.cleanenergy-egypt.eg</p>
+                </div>
+                <div class="info-item">
+                    <i class="fab fa-facebook"></i>
+                    <p>/CleanEnergyEG</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>contact@cop-youth.eg</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-hashtag"></i>
+                    <p>#مستقبلنا_أخضر</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إزالة التكبير باللمس المتعدد
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) e.preventDefault();
+        }, {
+            passive: false
+        });
+
+        // تفعيل hover على البطاقات
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.05)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // زر CTA
+        const ctaButton = document.querySelector('.cta-button');
+        ctaButton.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const originalHTML = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التوجيه...';
+            this.classList.remove('pulse');
+
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-check"></i> تم التسجيل بنجاح!';
+                this.style.background = 'linear-gradient(135deg, #059669, #047857)';
+
+                setTimeout(() => {
+                    this.innerHTML = originalHTML;
+                    this.disabled = false;
+                    this.classList.add('pulse');
+                    this.style.background = '#10b981';
+                }, 2000);
+            }, 1500);
+        });
+
+        // تأثير عند تحميل الصفحة
+        window.addEventListener('load', () => {
+            // إضافة نجوم متحركة إضافية
+            addStars(10);
+        });
+
+        // Fullscreen functionality
+        document.addEventListener('click', function(e) {
+            if (!document.fullscreenElement && !e.target.closest('.cta-button')) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable full-screen mode: ${err.message}`);
+                });
+            }
+        });
+
+        // Handle escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.fullscreenElement) {
+                // يمكن إضافة أي كود هنا عند الخروج من وضع العرض الكامل
+            }
+        });
+
+
+        // إضافة نجوم ديناميكية
+        function addStars(count) {
+            const container = document.querySelector('.slide-container');
+
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+
+                const size = Math.random() * 4 + 1;
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 4 + 2;
+                const delay = Math.random() * 5;
+
+                star.style.cssText = `
+                    top: ${top}%;
+                    left: ${left}%;
+                    width: ${size}px;
+                    height: ${size}px;
+                    --duration: ${duration}s;
+                    --delay: ${delay}s;
+                `;
+
+                container.appendChild(star);
+            }
+        }
+    </script>
+</body>
+
+</html>

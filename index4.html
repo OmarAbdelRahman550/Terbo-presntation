@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الحل المقترح - منصة تفاعلية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: body-entrance 0.5s ease-out forwards;
+        }
+        
+        @keyframes body-entrance {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            background-color: #0f172a;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            opacity: 0;
+            animation: slide-appear 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.3s;
+        }
+        
+        @keyframes slide-appear {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .glow-spot {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0;
+            z-index: 0;
+            transform: scale(0.8);
+        }
+        
+        .glow-1 {
+            width: 40vmax;
+            height: 40vmax;
+            background-color: #0f4c75;
+            top: -15vmin;
+            left: 10%;
+            animation: glow-enter-1 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.5s, float-glow-1 20s infinite ease-in-out 2s;
+        }
+        
+        .glow-2 {
+            width: 35vmax;
+            height: 35vmax;
+            background-color: #065f46;
+            bottom: -15vmin;
+            right: 10%;
+            animation: glow-enter-2 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.7s, float-glow-2 25s infinite ease-in-out 2.5s;
+        }
+        
+        @keyframes glow-enter-1 {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) translateY(-50px) scale(0.5);
+            }
+            100% {
+                opacity: 0.5;
+                transform: translateX(0) translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes glow-enter-2 {
+            0% {
+                opacity: 0;
+                transform: translateX(50px) translateY(50px) scale(0.5);
+            }
+            100% {
+                opacity: 0.5;
+                transform: translateX(0) translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes float-glow-1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(1.05);
+            }
+        }
+        
+        @keyframes float-glow-2 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(15px, -15px) scale(1.05);
+            }
+        }
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+            animation: grid-fade-in 1s ease-out forwards 0.9s;
+        }
+        
+        @keyframes grid-fade-in {
+            to {
+                opacity: 0.5;
+            }
+        }
+        
+        .header-section {
+            z-index: 10;
+            text-align: center;
+            margin-bottom: clamp(30px, 6vmin, 60px);
+            position: relative;
+            width: 100%;
+            padding: 0 clamp(20px, 5vmin, 60px);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: header-entrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1s;
+        }
+        
+        @keyframes header-entrance {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+        
+        .header-badge {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: clamp(5px, 1.2vmin, 10px) clamp(12px, 2.5vmin, 20px);
+            border-radius: 50px;
+            font-size: clamp(0.8rem, 1.8vmin, 1.1rem);
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: clamp(10px, 2vmin, 20px);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transform: translateY(-20px) scale(0.9);
+            animation: badge-pop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 1.2s, badge-float 6s ease-in-out infinite 2s;
+        }
+        
+        @keyframes badge-pop {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            70% {
+                transform: translateY(5px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes badge-float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .main-title {
+            font-size: clamp(2.2rem, 6vmin, 4.5rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.2;
+            margin: 0;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: title-entrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.4s;
+        }
+        
+        @keyframes title-entrance {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(10px);
+                letter-spacing: -2px;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+                letter-spacing: normal;
+            }
+        }
+        
+        .subtitle {
+            font-size: clamp(1rem, 2.5vmin, 1.8rem);
+            color: #94a3b8;
+            margin-top: clamp(8px, 2vmin, 15px);
+            font-weight: 400;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: subtitle-entrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.6s;
+        }
+        
+        @keyframes subtitle-entrance {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: clamp(20px, 4vmin, 35px);
+            z-index: 10;
+            perspective: 1000px;
+            padding: 0 clamp(20px, 5vmin, 60px);
+            width: 100%;
+            max-width: 1400px;
+            opacity: 0;
+            animation: grid-appear 0.8s ease-out forwards 1.8s;
+        }
+        
+        @keyframes grid-appear {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .feature-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            height: clamp(280px, 50vmin, 380px);
+            opacity: 0;
+            transform: translateY(50px) rotateX(15deg) scale(0.8);
+            animation: card-enter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        
+        .feature-card:nth-child(1) {
+            animation-delay: 2s;
+        }
+        
+        .feature-card:nth-child(2) {
+            animation-delay: 2.2s;
+        }
+        
+        .feature-card:nth-child(3) {
+            animation-delay: 2.4s;
+        }
+        
+        .feature-card:nth-child(4) {
+            animation-delay: 2.6s;
+        }
+        
+        @keyframes card-enter {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) rotateX(15deg) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0) scale(1);
+            }
+        }
+        
+        .card-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: clamp(18px, 3vmin, 24px);
+            padding: clamp(20px, 4vmin, 35px) clamp(15px, 3vmin, 25px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+        }
+        
+        .feature-card:hover .card-content {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(16, 185, 129, 0.2), 0 0 60px rgba(16, 185, 129, 0.1);
+            transform: translateZ(20px);
+        }
+        
+        .feature-card.card-1:hover .card-content {
+            border-bottom: 4px solid #34d399;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(52, 211, 153, 0.3);
+        }
+        
+        .feature-card.card-2:hover .card-content {
+            border-bottom: 4px solid #60a5fa;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(96, 165, 250, 0.3);
+        }
+        
+        .feature-card.card-3:hover .card-content {
+            border-bottom: 4px solid #fbbf24;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(251, 191, 36, 0.3);
+        }
+        
+        .feature-card.card-4:hover .card-content {
+            border-bottom: 4px solid #f87171;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(248, 113, 113, 0.3);
+        }
+        
+        .icon-wrapper {
+            width: clamp(60px, 12vmin, 90px);
+            height: clamp(60px, 12vmin, 90px);
+            border-radius: clamp(15px, 3vmin, 20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.8rem, 4vmin, 3rem);
+            margin-bottom: clamp(15px, 3vmin, 30px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            transform: translateZ(10px);
+            opacity: 0;
+            animation: icon-appear 0.6s ease-out forwards;
+        }
+        
+        .feature-card:nth-child(1) .icon-wrapper {
+            animation-delay: 2.2s;
+        }
+        
+        .feature-card:nth-child(2) .icon-wrapper {
+            animation-delay: 2.4s;
+        }
+        
+        .feature-card:nth-child(3) .icon-wrapper {
+            animation-delay: 2.6s;
+        }
+        
+        .feature-card:nth-child(4) .icon-wrapper {
+            animation-delay: 2.8s;
+        }
+        
+        @keyframes icon-appear {
+            0% {
+                opacity: 0;
+                transform: translateZ(10px) scale(0.5) rotate(-45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateZ(10px) scale(1) rotate(0deg);
+            }
+        }
+        
+        .feature-card:hover .icon-wrapper {
+            transform: translateZ(30px) scale(1.15);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-title {
+            color: white;
+            font-size: clamp(1.1rem, 2.5vmin, 1.8rem);
+            font-weight: 700;
+            margin-bottom: clamp(10px, 2vmin, 20px);
+            transform: translateZ(15px);
+            height: clamp(45px, 8vmin, 60px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: title-appear 0.6s ease-out forwards;
+        }
+        
+        .feature-card:nth-child(1) .card-title {
+            animation-delay: 2.4s;
+        }
+        
+        .feature-card:nth-child(2) .card-title {
+            animation-delay: 2.6s;
+        }
+        
+        .feature-card:nth-child(3) .card-title {
+            animation-delay: 2.8s;
+        }
+        
+        .feature-card:nth-child(4) .card-title {
+            animation-delay: 3s;
+        }
+        
+        @keyframes title-appear {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .card-desc {
+            color: #94a3b8;
+            font-size: clamp(0.8rem, 1.8vmin, 1.1rem);
+            line-height: 1.5;
+            transform: translateZ(10px);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            animation: desc-appear 0.6s ease-out forwards;
+        }
+        
+        .feature-card:nth-child(1) .card-desc {
+            animation-delay: 2.6s;
+        }
+        
+        .feature-card:nth-child(2) .card-desc {
+            animation-delay: 2.8s;
+        }
+        
+        .feature-card:nth-child(3) .card-desc {
+            animation-delay: 3s;
+        }
+        
+        .feature-card:nth-child(4) .card-desc {
+            animation-delay: 3.2s;
+        }
+        
+        @keyframes desc-appear {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .floating-orb {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            border-radius: 50%;
+            top: 15px;
+            right: 15px;
+            opacity: 0;
+            animation: orb-enter 0.8s ease-out forwards, float-orb 3s infinite ease-in-out;
+        }
+        
+        .feature-card:nth-child(1) .floating-orb {
+            animation-delay: 2.8s, 3.5s;
+            background-color: #34d399;
+        }
+        
+        .feature-card:nth-child(2) .floating-orb {
+            animation-delay: 3s, 4s;
+            background-color: #60a5fa;
+        }
+        
+        .feature-card:nth-child(3) .floating-orb {
+            animation-delay: 3.2s, 4.5s;
+            background-color: #fbbf24;
+        }
+        
+        .feature-card:nth-child(4) .floating-orb {
+            animation-delay: 3.4s, 5s;
+            background-color: #f87171;
+        }
+        
+        @keyframes orb-enter {
+            to {
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes float-orb {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-8px) scale(1.2);
+            }
+        }
+        
+        .card-3d-element {
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            font-size: clamp(3rem, 8vmin, 5rem);
+            opacity: 0;
+            transform: rotate(-20deg) translateZ(-10px);
+            pointer-events: none;
+            animation: element-appear 1s ease-out forwards;
+        }
+        
+        .feature-card:nth-child(1) .card-3d-element {
+            animation-delay: 3s;
+        }
+        
+        .feature-card:nth-child(2) .card-3d-element {
+            animation-delay: 3.2s;
+        }
+        
+        .feature-card:nth-child(3) .card-3d-element {
+            animation-delay: 3.4s;
+        }
+        
+        .feature-card:nth-child(4) .card-3d-element {
+            animation-delay: 3.6s;
+        }
+        
+        @keyframes element-appear {
+            to {
+                opacity: 0.05;
+            }
+        }
+        
+        .feature-card:hover .card-3d-element {
+            animation: element-hover 1s ease-in-out infinite;
+        }
+        
+        @keyframes element-hover {
+            0%,
+            100% {
+                transform: rotate(-20deg) translateZ(-10px);
+            }
+            50% {
+                transform: rotate(-15deg) translateZ(0);
+            }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        @media (max-width: 1200px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            .feature-card {
+                height: 320px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                max-width: 500px;
+            }
+            .feature-card {
+                height: 280px;
+                animation-duration: 0.6s;
+            }
+            .main-title {
+                font-size: 2.2rem;
+            }
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            .header-section {
+                margin-bottom: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .features-grid {
+                gap: 15px;
+                padding: 0 15px;
+            }
+            .feature-card {
+                height: 260px;
+            }
+            .main-title {
+                font-size: 1.8rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+            .header-section {
+                margin-bottom: 30px;
+                padding: 0 15px;
+            }
+            .card-content {
+                padding: 20px 15px;
+            }
+            .icon-wrapper {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            .card-title {
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+            .card-desc {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (orientation: landscape) and (max-height: 600px) {
+            .slide-container {
+                justify-content: flex-start;
+                padding-top: 40px;
+            }
+            .header-section {
+                margin-bottom: 25px;
+            }
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 15px;
+            }
+            .feature-card {
+                height: 240px;
+            }
+            .main-title {
+                font-size: 2rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+                margin-top: 5px;
+            }
+            .card-content {
+                padding: 15px;
+            }
+            .icon-wrapper {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+            .card-title {
+                font-size: 1rem;
+                margin-bottom: 10px;
+                height: auto;
+            }
+            .card-desc {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .feature-card {
+                height: 240px;
+            }
+            .main-title {
+                font-size: 1.5rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            .card-content {
+                padding: 15px 12px;
+            }
+            .icon-wrapper {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+            .card-title {
+                font-size: 1.1rem;
+                margin-bottom: 10px;
+            }
+            .card-desc {
+                font-size: 0.8rem;
+                line-height: 1.4;
+            }
+        }
+        
+        .feature-card:active {
+            transform: translateY(-5px) scale(0.98);
+        }
+        
+        .slide-container {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="slide-container">
+
+        <div class="glow-spot glow-1"></div>
+        <div class="glow-spot glow-2"></div>
+        <div class="grid-overlay"></div>
+
+
+        <div class="header-section">
+            <div class="header-badge">الحل المقترح</div>
+            <h1 class="main-title">منصة رقمية تفاعلية شاملة</h1>
+            <p class="subtitle">تجربة مستخدم غامرة تربط الشباب بمستقبل الطاقة في مصر</p>
+        </div>
+
+
+        <div class="features-grid">
+
+            <div class="feature-card card-1">
+                <div class="card-content">
+                    <div class="floating-orb"></div>
+                    <div class="icon-wrapper text-emerald-400">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3 class="card-title">واجهة ثلاثية الأبعاد</h3>
+                    <p class="card-desc">استعراض مشاريع الطاقة بتصميم 3D تفاعلي يحاكي الواقع ويعزز الفهم البصري.</p>
+                    <i class="fas fa-cube card-3d-element"></i>
+                </div>
+            </div>
+
+
+            <div class="feature-card card-2">
+                <div class="card-content">
+                    <div class="floating-orb"></div>
+                    <div class="icon-wrapper text-blue-400">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="card-title">بيانات حية وتفاعلية</h3>
+                    <p class="card-desc">رسوم بيانية متحركة توضح إنتاج الطاقة وتوفر الانبعاثات الكربونية لحظيًا.</p>
+                    <i class="fas fa-chart-bar card-3d-element"></i>
+                </div>
+            </div>
+
+
+            <div class="feature-card card-3">
+                <div class="card-content">
+                    <div class="floating-orb"></div>
+                    <div class="icon-wrapper text-yellow-400">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="card-title">نظام تحفيز ومشاركة</h3>
+                    <p class="card-desc">نقاط وشارات للمتطوعين النشطين لتشجيع المنافسة الإيجابية والمشاركة.</p>
+                    <i class="fas fa-medal card-3d-element"></i>
+                </div>
+            </div>
+
+
+            <div class="feature-card card-4">
+                <div class="card-content">
+                    <div class="floating-orb"></div>
+                    <div class="icon-wrapper text-red-400">
+                        <i class="fas fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="card-title">وصول من أي مكان</h3>
+                    <p class="card-desc">تصميم متجاوب (Responsive) يعمل بكفاءة على الهواتف، الأجهزة اللوحية والحواسيب.</p>
+                    <i class="fas fa-wifi card-3d-element"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            document.addEventListener('touchstart', function(event) {
+                if (event.touches.length > 1) {
+                    event.preventDefault();
+                }
+            }, {
+                passive: false
+            });
+
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(event) {
+                const now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+
+            document.addEventListener('contextmenu', function(event) {
+                event.preventDefault();
+            });
+
+            document.addEventListener('click', function() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => {
+                        console.log(`Error attempting to enable full-screen mode: ${err.message}`);
+                    });
+                }
+            });
+
+
+            createParticles();
+
+
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.stopPropagation();
+
+
+                    this.style.transform = 'translateY(-15px) rotateX(5deg) rotateY(5deg) scale(0.95)';
+
+
+                    const content = this.querySelector('.card-content');
+                    const icon = this.querySelector('.icon-wrapper');
+                    const orb = this.querySelector('.floating-orb');
+
+                    content.style.boxShadow = '0 0 50px rgba(16, 185, 129, 0.4), 0 20px 60px rgba(0, 0, 0, 0.5)';
+                    icon.style.transform = 'translateZ(40px) scale(1.3)';
+                    orb.style.animation = 'none';
+                    orb.style.transform = 'scale(3)';
+                    orb.style.opacity = '0.8';
+
+
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        content.style.boxShadow = '';
+                        icon.style.transform = '';
+                        orb.style.animation = '';
+                        orb.style.transform = '';
+                        orb.style.opacity = '0.5';
+                    }, 500);
+                });
+
+
+                card.addEventListener('mouseenter', function() {
+                    const ripple = document.createElement('div');
+                    ripple.style.position = 'absolute';
+                    ripple.style.width = '100%';
+                    ripple.style.height = '100%';
+
+                    const cardColor = this.classList.contains('card-1') ? '52, 211, 153' :
+                        this.classList.contains('card-2') ? '96, 165, 250' :
+                        this.classList.contains('card-3') ? '251, 191, 36' :
+                        '248, 113, 113';
+
+                    ripple.style.background = `radial-gradient(circle at center, rgba(${cardColor}, 0.2) 0%, transparent 70%)`;
+                    ripple.style.borderRadius = 'inherit';
+                    ripple.style.zIndex = '-1';
+                    ripple.style.animation = 'card-ripple 0.8s ease-out';
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        if (ripple.parentNode === this) {
+                            this.removeChild(ripple);
+                        }
+                    }, 800);
+                });
+            });
+
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes card-ripple {
+                    0% {
+                        transform: scale(0.8);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: scale(1.5);
+                        opacity: 0;
+                    }
+                }
+                
+                @keyframes icon-spin {
+                    0% {
+                        transform: translateZ(30px) scale(1.15) rotate(0deg);
+                    }
+                    100% {
+                        transform: translateZ(30px) scale(1.15) rotate(360deg);
+                    }
+                }
+                
+                .feature-card:hover .icon-wrapper i {
+                    animation: icon-spin 1s linear infinite;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+
+            const particleCount = 25;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 3;
+                const duration = 2 + Math.random() * 3;
+                const size = Math.random() * 2 + 2;
+
+                particle.style.left = `${left}%`;
+                particle.style.top = `${top}%`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationName = 'particle-float';
+                particle.style.animationTimingFunction = 'ease-in-out';
+                particle.style.animationIterationCount = 'infinite';
+
+                const hue = Math.random() * 60 + 150;
+                particle.style.backgroundColor = `hsl(${hue}, 80%, 60%)`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+
+        const particleFloatStyle = document.createElement('style');
+        particleFloatStyle.textContent = `
+            @keyframes particle-float {
+                0% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 0.8;
+                }
+                90% {
+                    opacity: 0.8;
+                }
+                100% {
+                    transform: translateY(-100px) translateX(${Math.random() * 40 - 20}px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(particleFloatStyle);
+    </script>
+</body>
+
+</html>

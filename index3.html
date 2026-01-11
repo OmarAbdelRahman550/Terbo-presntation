@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تأثير المشكلة على المجتمع</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: body-entrance 0.5s ease-out forwards;
+        }
+        
+        @keyframes body-entrance {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            background-color: #0f172a;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0;
+            animation: slide-appear 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.3s;
+        }
+        
+        @keyframes slide-appear {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0;
+            z-index: 0;
+            transform: scale(0.8);
+        }
+        
+        .blob-1 {
+            width: 35vmax;
+            height: 35vmax;
+            background-color: #0f4c75;
+            top: -15vmin;
+            right: -8vmin;
+            animation: blob-enter-1 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.5s, pulse 15s infinite alternate 2s;
+        }
+        
+        .blob-2 {
+            width: 30vmax;
+            height: 30vmax;
+            background-color: #b91c1c;
+            bottom: -12vmin;
+            left: -8vmin;
+            opacity: 0.3;
+            animation: blob-enter-2 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.7s, pulse 12s infinite alternate-reverse 2.5s;
+        }
+        
+        @keyframes blob-enter-1 {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) translateY(-50px) scale(0.5);
+            }
+            100% {
+                opacity: 0.5;
+                transform: translateX(0) translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes blob-enter-2 {
+            0% {
+                opacity: 0;
+                transform: translateX(50px) translateY(50px) scale(0.5);
+            }
+            100% {
+                opacity: 0.3;
+                transform: translateX(0) translateY(0) scale(1);
+            }
+        }
+        
+        .content-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            padding: clamp(15px, 3vmin, 40px);
+            box-sizing: border-box;
+            z-index: 10;
+            gap: clamp(15px, 3vmin, 30px);
+            opacity: 0;
+            animation: wrapper-appear 0.6s ease-out forwards 0.8s;
+        }
+        
+        @keyframes wrapper-appear {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .text-section {
+            flex: 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 35%;
+            opacity: 0;
+            transform: translateX(50px);
+            animation: text-section-entrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1s;
+        }
+        
+        @keyframes text-section-entrance {
+            0% {
+                opacity: 0;
+                transform: translateX(50px);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+        
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: clamp(0.85rem, 2vmin, 1.1rem);
+            width: fit-content;
+            margin-bottom: clamp(15px, 3vmin, 25px);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: badge-drop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.2s;
+        }
+        
+        @keyframes badge-drop {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .main-title {
+            font-size: clamp(2rem, 5vmin, 3.5rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: clamp(20px, 4vmin, 35px);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: title-entrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.4s;
+        }
+        
+        @keyframes title-entrance {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        .highlight-red {
+            color: #f87171;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: highlight-pulse 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.6s;
+        }
+        
+        @keyframes highlight-pulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .stats-list {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(12px, 2.5vmin, 20px);
+        }
+        
+        .stat-item {
+            background: rgba(30, 41, 59, 0.6);
+            border-right: 3px solid #475569;
+            padding: clamp(12px, 2.5vmin, 18px);
+            border-radius: clamp(8px, 1.8vmin, 14px);
+            display: flex;
+            align-items: flex-start;
+            gap: clamp(12px, 2.5vmin, 18px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            min-height: auto;
+            opacity: 0;
+            transform: translateX(30px);
+            animation: stat-item-entrance 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        
+        .stat-item:nth-child(1) {
+            animation-delay: 1.6s;
+        }
+        
+        .stat-item:nth-child(2) {
+            animation-delay: 1.8s;
+        }
+        
+        .stat-item:nth-child(3) {
+            animation-delay: 2s;
+        }
+        
+        @keyframes stat-item-entrance {
+            0% {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .stat-item:hover {
+            background: rgba(30, 41, 59, 0.9);
+            transform: translateX(-10px) translateY(-5px) !important;
+            border-right-color: #f87171;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .stat-icon {
+            background: rgba(0, 0, 0, 0.3);
+            width: clamp(35px, 6vmin, 45px);
+            height: clamp(35px, 6vmin, 45px);
+            border-radius: clamp(6px, 1.5vmin, 12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            font-size: clamp(0.9rem, 2vmin, 1.2rem);
+            flex-shrink: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .stat-item:hover .stat-icon {
+            color: #fff;
+            background: rgba(239, 68, 68, 0.2);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+        }
+        
+        .stat-content h4 {
+            margin: 0 0 clamp(3px, 1vmin, 6px) 0;
+            color: #f1f5f9;
+            font-size: clamp(0.95rem, 2vmin, 1.3rem);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        
+        .stat-item:hover .stat-content h4 {
+            color: #fff;
+        }
+        
+        .stat-content p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: clamp(0.75rem, 1.7vmin, 1rem);
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+        
+        .stat-item:hover .stat-content p {
+            color: #cbd5e1;
+        }
+        
+        .charts-section {
+            flex: 8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+            min-width: 60%;
+            padding: 15px;
+            opacity: 0;
+            transform: translateX(-50px) rotateY(15deg);
+            animation: charts-section-entrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.2s;
+        }
+        
+        @keyframes charts-section-entrance {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) rotateY(15deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) rotateY(0);
+            }
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: clamp(15px, 3vmin, 25px);
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateY(-8deg) rotateX(4deg);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .charts-grid:hover {
+            transform: rotateY(-5deg) rotateX(2deg);
+        }
+        
+        .chart-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: clamp(12px, 2.5vmin, 18px);
+            padding: clamp(15px, 3vmin, 25px);
+            box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            transform: translateZ(25px) scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-height: clamp(180px, 40vmin, 280px);
+            height: 100%;
+            opacity: 0;
+            animation: chart-card-enter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        
+        .chart-card:nth-child(1) {
+            animation-delay: 1.6s;
+        }
+        
+        .chart-card:nth-child(2) {
+            animation-delay: 1.8s;
+        }
+        
+        .chart-card:nth-child(3) {
+            animation-delay: 2s;
+        }
+        
+        @keyframes chart-card-enter {
+            0% {
+                opacity: 0;
+                transform: translateZ(-100px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateZ(25px) scale(1);
+            }
+        }
+        
+        .chart-card:hover {
+            transform: translateZ(50px) scale(1.05);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 35px 70px -20px rgba(0, 0, 0, 0.7), 0 0 40px rgba(59, 130, 246, 0.2);
+        }
+        
+        .card-wide {
+            grid-column: span 2;
+            min-height: clamp(200px, 45vmin, 320px);
+            height: 100%;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: clamp(10px, 2.5vmin, 20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: clamp(8px, 2vmin, 15px);
+            opacity: 0;
+            transform: translateY(-10px);
+            animation: chart-header-appear 0.5s ease-out forwards;
+        }
+        
+        .chart-card:nth-child(1) .chart-header {
+            animation-delay: 1.8s;
+        }
+        
+        .chart-card:nth-child(2) .chart-header {
+            animation-delay: 2s;
+        }
+        
+        .chart-card:nth-child(3) .chart-header {
+            animation-delay: 2.2s;
+        }
+        
+        @keyframes chart-header-appear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chart-title {
+            color: #e2e8f0;
+            font-size: clamp(0.9rem, 2vmin, 1.3rem);
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 80%;
+        }
+        
+        .chart-badge {
+            font-size: clamp(0.7rem, 1.6vmin, 1rem);
+            padding: 4px 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: badge-pop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        
+        .chart-card:nth-child(1) .chart-badge {
+            animation-delay: 2s;
+        }
+        
+        .chart-card:nth-child(2) .chart-badge {
+            animation-delay: 2.2s;
+        }
+        
+        .chart-card:nth-child(3) .chart-badge {
+            animation-delay: 2.4s;
+        }
+        
+        @keyframes badge-pop {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            70% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            min-height: clamp(140px, 35vmin, 220px);
+            flex: 1;
+            opacity: 0;
+            animation: chart-canvas-appear 0.8s ease-out forwards;
+        }
+        
+        .chart-card:nth-child(1) .chart-container {
+            animation-delay: 2.2s;
+        }
+        
+        .chart-card:nth-child(2) .chart-container {
+            animation-delay: 2.4s;
+        }
+        
+        .chart-card:nth-child(3) .chart-container {
+            animation-delay: 2.6s;
+        }
+        
+        @keyframes chart-canvas-appear {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .floating-percent {
+            position: absolute;
+            background: #ef4444;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: clamp(1rem, 2.2vmin, 1.4rem);
+            top: -12px;
+            right: -12px;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.5);
+            transform: translateZ(60px) scale(0);
+            animation: percent-badge-pop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 2.6s, float-badge 4s infinite ease-in-out 3.5s;
+            z-index: 20;
+        }
+        
+        @keyframes percent-badge-pop {
+            0% {
+                transform: translateZ(60px) scale(0);
+            }
+            70% {
+                transform: translateZ(60px) scale(1.2);
+            }
+            100% {
+                transform: translateZ(60px) scale(1);
+            }
+        }
+        
+        @keyframes float-badge {
+            0%,
+            100% {
+                transform: translateZ(60px) translateY(0);
+            }
+            50% {
+                transform: translateZ(60px) translateY(-12px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.4;
+            }
+            100% {
+                transform: scale(1.1);
+                opacity: 0.6;
+            }
+        }
+        
+        .data-point {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #3b82f6;
+            border-radius: 50%;
+            transform: translateZ(40px);
+            opacity: 0;
+            animation: data-point-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        
+        @keyframes data-point-pop {
+            0% {
+                opacity: 0;
+                transform: translateZ(40px) scale(0);
+            }
+            100% {
+                opacity: 0.8;
+                transform: translateZ(40px) scale(1);
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                flex-direction: column;
+                padding: 15px;
+                gap: 20px;
+            }
+            .text-section,
+            .charts-section {
+                min-width: 100%;
+                flex: none;
+                animation-duration: 0.6s;
+            }
+            .text-section {
+                height: 35vh;
+                overflow-y: auto;
+                padding-right: 10px;
+                transform: translateY(30px);
+                animation-name: text-section-mobile;
+            }
+            @keyframes text-section-mobile {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .charts-section {
+                height: 65vh;
+                perspective: 1000px;
+                padding: 10px;
+                transform: translateY(50px);
+                animation-name: charts-section-mobile;
+            }
+            @keyframes charts-section-mobile {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .charts-grid {
+                transform: rotateY(-5deg) rotateX(3deg);
+                gap: 20px;
+            }
+            .chart-card {
+                min-height: 200px;
+            }
+            .card-wide {
+                min-height: 220px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .text-section {
+                height: 30vh;
+            }
+            .charts-section {
+                height: 70vh;
+            }
+            .charts-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                transform: rotateY(0) rotateX(0);
+            }
+            .chart-card {
+                min-height: 180px;
+                padding: 20px;
+            }
+            .card-wide {
+                grid-column: span 1;
+                min-height: 200px;
+            }
+            .main-title {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            .stat-item {
+                padding: 14px;
+            }
+            .chart-container {
+                min-height: 140px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .text-section {
+                height: 35vh;
+            }
+            .charts-section {
+                height: 65vh;
+                padding: 5px;
+            }
+            .content-wrapper {
+                padding: 12px;
+                gap: 15px;
+            }
+            .charts-grid {
+                gap: 15px;
+            }
+            .chart-card {
+                padding: 15px;
+                min-height: 160px;
+            }
+            .chart-title {
+                font-size: 0.9rem;
+            }
+            .main-title {
+                font-size: 1.6rem;
+                margin-bottom: 15px;
+            }
+            .section-badge {
+                font-size: 0.8rem;
+                padding: 5px 12px;
+            }
+            .stat-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 0.95rem;
+            }
+            .stat-content h4 {
+                font-size: 0.9rem;
+            }
+            .stat-content p {
+                font-size: 0.75rem;
+            }
+            .chart-container {
+                min-height: 120px;
+            }
+        }
+        
+        @media (orientation: landscape) and (max-height: 600px) {
+            .content-wrapper {
+                flex-direction: row;
+                gap: 15px;
+                padding: 10px;
+            }
+            .text-section,
+            .charts-section {
+                height: 100vh;
+            }
+            .charts-grid {
+                transform: rotateY(-8deg) rotateX(3deg);
+                gap: 12px;
+            }
+            .main-title {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+            .stat-item {
+                padding: 10px;
+                margin-bottom: 8px;
+            }
+            .chart-card {
+                min-height: 150px;
+                padding: 15px;
+            }
+            .chart-container {
+                min-height: 110px;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .charts-section {
+                display: none;
+            }
+            .text-section {
+                width: 100vw;
+                height: 100vh;
+                padding: 20px;
+            }
+            .stats-list {
+                gap: 10px;
+            }
+            .stat-item {
+                padding: 12px;
+            }
+            .stat-content h4 {
+                font-size: 0.85rem;
+            }
+            .stat-content p {
+                font-size: 0.7rem;
+            }
+        }
+        
+        .text-section::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .text-section::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .text-section::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+        
+        .text-section::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .chart-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+            max-height: 100% !important;
+            opacity: 0;
+            animation: canvas-fade-in 0.8s ease-out forwards;
+        }
+        
+        .chart-card:nth-child(1) .chart-container canvas {
+            animation-delay: 2.4s;
+        }
+        
+        .chart-card:nth-child(2) .chart-container canvas {
+            animation-delay: 2.6s;
+        }
+        
+        .chart-card:nth-child(3) .chart-container canvas {
+            animation-delay: 2.8s;
+        }
+        
+        @keyframes canvas-fade-in {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <div class="content-wrapper">
+
+            <div class="text-section">
+                <div class="section-badge">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>تحليل الوضع الراهن</span>
+                </div>
+                <h1 class="main-title">
+                    تأثير المشكلة على<br>
+                    <span class="highlight-red">الوعي المجتمعي</span>
+                </h1>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>غياب الوعي</h4>
+                            <p>انخفاض حاد في معرفة الشباب بالمشاريع القومية العملاقة مثل بنبان وجبل الزيت.</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>تشتت المعلومات</h4>
+                            <p>غياب منصة مركزية يسبب صعوبة الوصول للبيانات الموثوقة عن الطاقة المتجددة.</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>ضعف المشاركة</h4>
+                            <p>قلة المبادرات التطوعية الفعالة بسبب عدم وجود قنوات تواصل واضحة ومحفزة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="charts-section">
+                <div class="charts-grid">
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <span class="chart-title">مستويات الوعي بالمشاريع</span>
+                            <span class="chart-badge text-red-400">حرج</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="awarenessChart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <span class="chart-title">توزيع المشاركة الشبابية</span>
+                            <span class="chart-badge text-yellow-400">منخفض</span>
+                        </div>
+                        <div class="chart-container" style="position: relative;">
+                            <canvas id="participationChart"></canvas>
+                            <div class="floating-percent">12%</div>
+                        </div>
+                    </div>
+
+
+                    <div class="chart-card card-wide">
+                        <div class="chart-header">
+                            <span class="chart-title">اتجاه الاهتمام بالطاقة المتجددة (2020-2025)</span>
+                            <span class="chart-badge text-blue-400">تحليل زمني</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            document.addEventListener('touchstart', function(event) {
+                if (event.touches.length > 1) {
+                    event.preventDefault();
+                }
+            }, {
+                passive: false
+            });
+
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(event) {
+                const now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+
+            document.addEventListener('contextmenu', function(event) {
+                event.preventDefault();
+            });
+
+            document.addEventListener('click', function() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => {
+                        console.log(`Error attempting to enable full-screen mode: ${err.message}`);
+                    });
+                }
+            });
+
+
+            document.querySelectorAll('.chart-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const ripple = document.createElement('div');
+                    ripple.style.position = 'absolute';
+                    ripple.style.width = '100%';
+                    ripple.style.height = '100%';
+                    ripple.style.background = 'radial-gradient(circle at center, rgba(59,130,246,0.15) 0%, transparent 70%)';
+                    ripple.style.borderRadius = 'inherit';
+                    ripple.style.zIndex = '-1';
+                    ripple.style.animation = 'card-ripple 0.6s ease-out';
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        if (ripple.parentNode === this) {
+                            this.removeChild(ripple);
+                        }
+                    }, 600);
+                });
+            });
+
+
+            document.querySelectorAll('.stat-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.stat-icon');
+                    icon.style.animation = 'icon-bounce 0.6s ease';
+
+                    setTimeout(() => {
+                        icon.style.animation = '';
+                    }, 600);
+                });
+            });
+
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes card-ripple {
+                    0% {
+                        transform: scale(0.8);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: scale(1.5);
+                        opacity: 0;
+                    }
+                }
+                
+                @keyframes icon-bounce {
+                    0%, 100% {
+                        transform: translateY(0);
+                    }
+                    50% {
+                        transform: translateY(-5px);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+
+            createChartAnimations();
+
+
+            setTimeout(() => {
+                initializeCharts();
+            }, 2500);
+        });
+
+        function createChartAnimations() {
+            const chartsContainer = document.querySelector('.charts-grid');
+
+
+            for (let i = 0; i < 15; i++) {
+                const point = document.createElement('div');
+                point.className = 'data-point';
+
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 2;
+                const duration = 1 + Math.random() * 2;
+
+                point.style.top = `${top}%`;
+                point.style.left = `${left}%`;
+                point.style.animationDelay = `${delay + 2}s`;
+                point.style.animationDuration = `${duration}s`;
+                point.style.opacity = '0.5';
+                point.style.backgroundColor = `rgba(${Math.floor(Math.random() * 100) + 150}, 
+                                                   ${Math.floor(Math.random() * 100) + 150}, 
+                                                   ${Math.floor(Math.random() * 200) + 50}, 0.8)`;
+                point.style.width = `${Math.random() * 6 + 4}px`;
+                point.style.height = point.style.width;
+
+                chartsContainer.appendChild(point);
+            }
+        }
+
+        function initializeCharts() {
+
+            Chart.defaults.color = '#e2e8f0';
+            Chart.defaults.font.family = "'Cairo', sans-serif";
+            Chart.defaults.font.size = 12;
+            Chart.defaults.scale.grid.color = 'rgba(255, 255, 255, 0.08)';
+            Chart.defaults.plugins.tooltip = {
+                backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                titleColor: '#f1f5f9',
+                bodyColor: '#cbd5e1',
+                borderColor: 'rgba(255, 255, 255, 0.2)',
+                borderWidth: 1,
+                cornerRadius: 8,
+                padding: 12,
+                displayColors: true,
+                animation: {
+                    duration: 300
+                }
+            };
+
+
+            const ctxAwareness = document.getElementById('awarenessChart');
+            if (ctxAwareness) {
+                window.awarenessChart = new Chart(ctxAwareness, {
+                    type: 'bar',
+                    data: {
+                        labels: ['مشروع بنبان الشمسي', 'محطة جبل الزيت', 'الهيدروجين الأخضر', 'الكتلة الحيوية'],
+                        datasets: [{
+                            label: 'نسبة المعرفة %',
+                            data: [35, 28, 15, 10],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(16, 185, 129, 0.8)',
+                                'rgba(245, 158, 11, 0.8)',
+                                'rgba(239, 68, 68, 0.8)'
+                            ],
+                            borderRadius: 6,
+                            borderWidth: 0,
+                            borderSkipped: false,
+                            animation: {
+                                duration: 1500,
+                                easing: 'easeOutQuart'
+                            }
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: {
+                                        size: 11,
+                                        weight: '600'
+                                    },
+                                    color: '#e2e8f0',
+                                    boxWidth: 15,
+                                    padding: 15
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    font: {
+                                        size: 11
+                                    },
+                                    color: '#94a3b8',
+                                    callback: function(value) {
+                                        return value + '%';
+                                    },
+                                    padding: 8
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.05)',
+                                    drawBorder: false
+                                },
+                                border: {
+                                    display: false
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: {
+                                        size: 11
+                                    },
+                                    color: '#94a3b8',
+                                    maxRotation: 45,
+                                    minRotation: 45,
+                                    padding: 5
+                                },
+                                grid: {
+                                    display: false
+                                },
+                                border: {
+                                    display: false
+                                }
+                            }
+                        },
+                        layout: {
+                            padding: {
+                                top: 10,
+                                bottom: 10,
+                                left: 5,
+                                right: 5
+                            }
+                        }
+                    }
+                });
+            }
+
+
+            const ctxParticipation = document.getElementById('participationChart');
+            if (ctxParticipation) {
+                window.participationChart = new Chart(ctxParticipation, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['مشارك نشط (12%)', 'غير مهتم (55%)', 'متابع فقط (33%)'],
+                        datasets: [{
+                            data: [12, 55, 33],
+                            backgroundColor: [
+                                'rgba(16, 185, 129, 0.9)',
+                                'rgba(239, 68, 68, 0.9)',
+                                'rgba(100, 116, 139, 0.9)'
+                            ],
+                            borderWidth: 1,
+                            borderColor: 'rgba(255, 255, 255, 0.1)',
+                            hoverOffset: 15,
+                            hoverBorderWidth: 2,
+                            animation: {
+                                duration: 1500,
+                                easing: 'easeOutQuart'
+                            }
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '60%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: {
+                                        size: 11
+                                    },
+                                    color: '#e2e8f0',
+                                    boxWidth: 15,
+                                    padding: 15,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                },
+                                align: 'center'
+                            }
+                        }
+                    }
+                });
+            }
+
+
+            const ctxTrend = document.getElementById('trendChart');
+            if (ctxTrend) {
+                let gradient = ctxTrend.getContext('2d').createLinearGradient(0, 0, 0, 400);
+                gradient.addColorStop(0, 'rgba(59, 130, 246, 0.6)');
+                gradient.addColorStop(1, 'rgba(59, 130, 246, 0.1)');
+
+                window.trendChart = new Chart(ctxTrend, {
+                    type: 'line',
+                    data: {
+                        labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                        datasets: [{
+                            label: 'مستوى الاهتمام بالطاقة المتجددة %',
+                            data: [20, 22, 21, 24, 25, 26],
+                            borderColor: '#3b82f6',
+                            backgroundColor: gradient,
+                            borderWidth: 4,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderColor: '#3b82f6',
+                            pointBorderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            fill: true,
+                            tension: 0.3,
+                            cubicInterpolationMode: 'monotone',
+                            animation: {
+                                duration: 1500,
+                                easing: 'easeOutQuart'
+                            }
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: {
+                                        size: 11,
+                                        weight: '600'
+                                    },
+                                    color: '#e2e8f0',
+                                    boxWidth: 15,
+                                    padding: 15
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    font: {
+                                        size: 11
+                                    },
+                                    color: '#94a3b8',
+                                    callback: function(value) {
+                                        return value + '%';
+                                    },
+                                    padding: 8,
+                                    stepSize: 20
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.05)',
+                                    drawBorder: false
+                                },
+                                border: {
+                                    display: false
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: {
+                                        size: 11
+                                    },
+                                    color: '#94a3b8',
+                                    padding: 8
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.03)',
+                                    drawBorder: false
+                                },
+                                border: {
+                                    display: false
+                                }
+                            }
+                        },
+                        layout: {
+                            padding: {
+                                top: 15,
+                                bottom: 15,
+                                left: 10,
+                                right: 10
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>

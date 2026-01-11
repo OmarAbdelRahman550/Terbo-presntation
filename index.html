@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>العرض الموحد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .app {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: #0b1220;
+        }
+        /* Fullscreen slide viewport */
+        
+        .viewport {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        
+        .frame-wrap {
+            position: absolute;
+            inset: 0;
+        }
+        
+        .frame-layer {
+            position: absolute;
+            inset: 0 0 0 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #0f172a;
+            transform: translateZ(0);
+            transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+        
+        .frame-layer.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        /* Smooth fade/zoom */
+        
+        .incoming {
+            opacity: 0;
+            transform: scale(0.985);
+        }
+        
+        .outgoing {
+            opacity: 0;
+            transform: scale(1.015);
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .frame-layer {
+                transition: none;
+            }
+        }
+        /* Bottom navigation overlay - glassmorphism */
+        
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0 10px;
+            /* minimal vertical padding */
+            pointer-events: none;
+            /* let iframe receive events except on buttons */
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.4), rgba(2, 6, 23, 0));
+        }
+        
+        .nav-inner {
+            width: min(920px, 96vw);
+            display: grid;
+            grid-template-columns: auto auto auto;
+            /* tight 3 columns */
+            align-items: center;
+            justify-content: center;
+            column-gap: 0;
+            /* no horizontal spacing */
+            row-gap: 0;
+            pointer-events: none;
+        }
+        
+        .btn {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            width: 56px;
+            height: 56px;
+            background: radial-gradient(120% 120% at 50% 0%, rgba(99, 102, 241, 0.25), rgba(6, 182, 212, 0.12));
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            color: #e6faff;
+            border-radius: 9999px;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            backdrop-filter: blur(10px) saturate(130%);
+            -webkit-backdrop-filter: blur(10px) saturate(130%);
+            transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.25s ease;
+            user-select: none;
+            box-shadow: 0 10px 28px rgba(2, 8, 23, 0.6), 0 0 0 0 rgba(14, 165, 233, 0.0), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        
+        .btn:hover {
+            box-shadow: 0 12px 32px rgba(2, 8, 23, 0.8), 0 0 16px rgba(14, 165, 233, 0.35);
+            border-color: rgba(94, 234, 212, 0.6);
+        }
+        /* Seamless join: we keep full circles and overlap the indicator by 1px to hide any seam */
+        
+        #prevBtn {
+            border-radius: 9999px;
+        }
+        
+        .btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+        
+        .btn .icon {
+            font-size: 22px;
+            opacity: 0.95;
+        }
+        
+        .btn .label {
+            display: none;
+        }
+        
+        .indicator {
+            pointer-events: auto;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: #e2e8f0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.35));
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            padding: 12px 16px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            backdrop-filter: blur(12px) saturate(140%);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
+            box-shadow: 0 10px 28px rgba(2, 8, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            direction: ltr;
+            text-align: left;
+            margin: 0;
+            /* no external margin */
+            margin-left: -1px;
+            /* overlap left edge to hide seam with left button */
+        }
+        
+        .indicator-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .progress {
+            position: relative;
+            width: 180px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            direction: ltr;
+        }
+        
+        .progress .bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0%;
+            background: linear-gradient(90deg, #22d3ee, #818cf8);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
+        }
+        
+        .dots {
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        
+        .dot:hover {
+            transform: scale(1.2);
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .dot.active {
+            border-color: #22d3ee;
+            box-shadow: 0 0 8px #22d3ee;
+            background: radial-gradient(circle at center, rgba(34, 211, 238, 0.6) 0%, rgba(34, 211, 238, 0.0) 70%);
+            transform: scale(1.25);
+        }
+        
+        @media (max-width: 480px) {
+            .btn {
+                padding: 10px 12px;
+                font-size: 15px;
+                border-radius: 14px;
+            }
+            .btn .icon {
+                font-size: 18px;
+            }
+            .indicator {
+                padding: 8px 12px;
+                gap: 10px;
+                font-size: 12px;
+            }
+            .dot {
+                width: 7px;
+                height: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app" id="app">
+        <div class="viewport">
+            <div class="frame-wrap">
+                <iframe class="frame-layer" id="frameA" title="العرض" allow="fullscreen; clipboard-read; clipboard-write; autoplay" allowfullscreen></iframe>
+                <iframe class="frame-layer hidden" id="frameB" title="العرض" allow="fullscreen; clipboard-read; clipboard-write; autoplay" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="nav-inner">
+                <button class="btn" id="nextBtn" aria-label="التالي" style="margin:0;padding:0;">
+          <span class="label">التالي</span>
+          <span class="icon">⟶</span>
+        </button>
+                <div class="indicator" title="استخدم أسهم لوحة المفاتيح للتنقل" style="margin:0;">
+                    <div class="indicator-row">
+                        <span id="counter">1 / 10</span>
+                        <span class="dots" id="dots"></span>
+                    </div>
+                    <div class="progress" aria-hidden="true">
+                        <div class="bar" id="progressBar"></div>
+                    </div>
+                </div>
+                <button class="btn" id="prevBtn" aria-label="السابق">
+          <span class="icon">⟵</span>
+          <span class="label">السابق</span>
+        </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ordered list of your existing pages
+        const pages = [
+            'index1.html',
+            'INDEX2.html',
+            'index3.html',
+            'index4.html',
+            'index5.html',
+            'index6.html',
+            'index7.html',
+            'index8.html',
+            'index9.html',
+            'index10.html'
+        ];
+
+        const frameA = document.getElementById('frameA');
+        const frameB = document.getElementById('frameB');
+        let activeFrame = frameA;
+        let idleFrame = frameB;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counter = document.getElementById('counter');
+        const dots = document.getElementById('dots');
+        const progressBar = document.getElementById('progressBar');
+
+        let idx = 0;
+
+        // Remove HTML and CSS comments inside the loaded iframe document
+        function removeCommentsFromDoc(doc) {
+            try {
+                if (!doc) return;
+                // Remove HTML comment nodes
+                const walker = doc.createTreeWalker(doc, NodeFilter.SHOW_COMMENT, null, false);
+                const toRemove = [];
+                while (walker.nextNode()) toRemove.push(walker.currentNode);
+                toRemove.forEach(n => {
+                    if (n && n.parentNode) n.parentNode.removeChild(n);
+                });
+                // Remove CSS block comments inside <style> tags
+                doc.querySelectorAll('style').forEach(styleEl => {
+                    try {
+                        styleEl.textContent = styleEl.textContent.replace(/\/\*[\s\S]*?\*\//g, '');
+                    } catch (e) {}
+                });
+            } catch (e) { /* ignore */ }
+        }
+
+        // Build dots
+        function buildDots() {
+            dots.innerHTML = '';
+            for (let i = 0; i < pages.length; i++) {
+                const d = document.createElement('span');
+                d.className = 'dot' + (i === idx ? ' active' : '');
+                d.title = `اذهب إلى الشريحة ${i + 1}`;
+                d.style.cursor = 'pointer';
+                d.addEventListener('click', () => setSlide(i));
+                dots.appendChild(d);
+            }
+        }
+
+        let busy = false;
+
+        function updateIndicators() {
+            counter.textContent = `${idx + 1} / ${pages.length}`;
+            const ds = dots.querySelectorAll('.dot');
+            ds.forEach((el, i) => el.classList.toggle('active', i === idx));
+            if (progressBar) {
+                const pct = ((idx + 1) / pages.length * 100);
+                progressBar.style.width = pct + '%';
+            }
+        }
+
+        function swapFrames() {
+            const temp = activeFrame;
+            activeFrame = idleFrame;
+            idleFrame = temp;
+        }
+
+        function navigate(direction, targetIdx) {
+            if (busy) return;
+            busy = true;
+
+            const newIdx = (targetIdx + pages.length) % pages.length;
+
+            // Prepare idle frame with starting state
+            idleFrame.classList.add('hidden');
+            idleFrame.classList.add('incoming');
+            idleFrame.src = pages[newIdx];
+
+            const onLoad = () => {
+                idleFrame.removeEventListener('load', onLoad);
+                // Clean comments in the newly loaded document
+                try {
+                    removeCommentsFromDoc(idleFrame.contentDocument || idleFrame.contentWindow.document);
+                } catch (e) {}
+                // Start transition: fade out active, fade in idle
+                requestAnimationFrame(() => {
+                    activeFrame.classList.add('outgoing');
+                    idleFrame.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        idleFrame.classList.remove('incoming');
+                    });
+                });
+            };
+            idleFrame.addEventListener('load', onLoad);
+
+            const onDone = () => {
+                activeFrame.classList.remove('outgoing');
+                idleFrame.classList.remove('incoming');
+                // Swap and finalize
+                swapFrames();
+                idx = newIdx;
+                updateIndicators();
+                // Preload likely next slide in the hidden frame for instant next transition
+                const preloadIdx = (idx + 1) % pages.length;
+                idleFrame.classList.add('hidden', 'incoming');
+                idleFrame.src = pages[preloadIdx];
+                busy = false;
+            };
+
+            const once = {
+                once: true
+            };
+            activeFrame.addEventListener('transitionend', onDone, once);
+            idleFrame.addEventListener('transitionend', () => {}, once);
+        }
+
+        function setSlide(newIdx) {
+            const direction = newIdx > idx ? 'next' : 'prev';
+            navigate(direction, newIdx);
+        }
+
+        function next() {
+            navigate('next', idx + 1);
+        }
+
+        function prev() {
+            navigate('prev', idx - 1);
+        }
+
+        // Buttons
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            next();
+        });
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            prev();
+        });
+        // Disable clicks while animating
+        document.addEventListener('click', (e) => {
+            if (busy) e.stopPropagation();
+        }, true);
+
+        // Keyboard navigation (Left/Right arrows, PageUp/PageDown, Home/End)
+        window.addEventListener('keydown', (e) => {
+            const key = e.key;
+            if (key === 'ArrowLeft' || key === 'PageUp') {
+                e.preventDefault();
+                prev();
+                return;
+            }
+            if (key === 'ArrowRight' || key === 'PageDown') {
+                e.preventDefault();
+                next();
+                return;
+            }
+            if (key === 'Home') {
+                e.preventDefault();
+                setSlide(0);
+                return;
+            }
+            if (key === 'End') {
+                e.preventDefault();
+                setSlide(pages.length - 1);
+                return;
+            }
+        });
+
+        function handleKeyDown(e) {
+            if (isNavigating) return;
+
+            switch (e.key) {
+                case 'ArrowLeft':
+                case 'PageUp':
+                    e.preventDefault();
+                    prevSlide();
+                    break;
+
+                case 'ArrowRight':
+                case 'PageDown':
+                    e.preventDefault();
+                    nextSlide();
+                    break;
+
+                case 'Home':
+                    e.preventDefault();
+                    goToSlide(0);
+                    break;
+
+                case 'End':
+                    e.preventDefault();
+                    goToSlide(pages.length - 1);
+                    break;
+
+                case '1':
+                case '2':
+                case '3':
+                case '4':
+                case '5':
+                case '6':
+                case '7':
+                case '8':
+                case '9':
+                    if (e.key <= pages.length) {
+                        e.preventDefault();
+                        goToSlide(parseInt(e.key) - 1);
+                    }
+                    break;
+            }
+        }
+
+        // Touch swipe navigation
+        let touchStartX = 0,
+            touchEndX = 0;
+        const swipeArea = document.getElementById('app');
+
+        swipeArea.addEventListener('touchstart', (e) => {
+            if (e.changedTouches && e.changedTouches.length) {
+                touchStartX = e.changedTouches[0].screenX;
+            }
+        }, {
+            passive: true
+        });
+
+        swipeArea.addEventListener('touchend', (e) => {
+            if (e.changedTouches && e.changedTouches.length) {
+                touchEndX = e.changedTouches[0].screenX;
+                const dx = touchEndX - touchStartX;
+                const threshold = 40; // pixels
+                if (Math.abs(dx) > threshold) {
+                    if (dx > 0) {
+                        prev();
+                    } else {
+                        next();
+                    }
+                }
+            }
+        }, {
+            passive: true
+        });
+
+        // Initialize
+        buildDots();
+        // initial load: put first page in active frame
+        activeFrame.src = pages[idx];
+        activeFrame.addEventListener('load', () => {
+            try {
+                removeCommentsFromDoc(activeFrame.contentDocument || activeFrame.contentWindow.document);
+            } catch (e) {}
+        }, {
+            once: true
+        });
+        updateIndicators();
+    </script>
+</body>
+
+</html>
